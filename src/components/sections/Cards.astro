@@ -1,7 +1,9 @@
 ---
 const { entries } = Astro.props;
+// 2 or 4 items read better as a 2-column grid; everything else uses 3.
+const two = entries.length === 2 || entries.length === 4;
 ---
-<div class="cards">
+<div class:list={['cards', { two }]}>
   {entries.map((e) => (
     <div class="card">
       <span class="label">{[e.data.year, e.data.kicker].filter(Boolean).join(' · ')}</span>
