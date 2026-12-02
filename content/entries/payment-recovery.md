@@ -1,10 +1,10 @@
 ---
 section: projects
 title: AI-Powered Payment Failure Recovery
-year: 2025
+year: 2026
 summary: A decision-support system that classifies failed payments and recommends how to recover them, with audit trails and analytics.
 tags: [Python, FastAPI, MongoDB, React, ML]
-status: Academic project
+status: In progress
 page: true
 order: 3
 concepts:

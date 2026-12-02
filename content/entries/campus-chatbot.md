@@ -4,7 +4,6 @@ title: Multilingual Campus Chatbot
 year: 2025
 summary: An AI chatbot that answers college questions in any language, straight from official documents, using retrieval-augmented generation.
 tags: [RAG, NLP, Python]
-status: Academic project
 page: true
 order: 1
 concepts:

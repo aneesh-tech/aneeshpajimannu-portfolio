@@ -4,7 +4,6 @@ title: Electricity Theft Detection
 year: 2025
 summary: A machine-learning system that spots power theft in smart-meter data, with a real-time monitoring dashboard for inspectors.
 tags: [Python, Machine Learning, Data Analysis]
-status: Academic project
 page: true
 order: 2
 concepts:
