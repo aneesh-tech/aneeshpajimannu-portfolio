@@ -50,8 +50,7 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
 .text p:last-child:not(:nth-child(2)){font-family:var(--mono);font-size:.9rem;color:rgba(27,18,16,.7);border-top:1px solid var(--line-ink);padding-top:1em;margin-top:1.4em}
 .btn{display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:12px 20px;background:var(--red);color:var(--cream);text-decoration:none;font-family:var(--mono);font-size:.85rem;letter-spacing:.04em;border:1px solid var(--red);transition:background .2s,color .2s}
 .btn:hover{background:transparent;color:var(--red)}
-.text p:first-child{font-size:1.35rem;font-weight:500;margin:0 0 .4em}
-.text p:nth-child(2){font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.1;color:var(--red);max-width:22ch;margin:0 0 .9em;text-wrap:balance}
+.text p:nth-child(2){font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,2vw,1.75rem);line-height:1.2;color:var(--red);max-width:22ch;margin:0 0 .9em;text-wrap:balance}
 
 .index{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .index li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-ink);transition:padding .25s}
