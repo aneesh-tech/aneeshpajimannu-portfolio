@@ -47,6 +47,7 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
 .sec h2{font-size:clamp(2.6rem,4.6vw,4.4rem);color:var(--red);hyphens:auto;overflow-wrap:break-word}
 .sec .body{min-width:0}
 .text p{font-size:1.2rem;max-width:60ch;margin:0 0 1em;text-wrap:pretty}
+.text p:first-child{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;color:var(--red);max-width:18ch;margin-bottom:.7em;text-wrap:balance}
 
 .index{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .index li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-ink);transition:padding .25s}

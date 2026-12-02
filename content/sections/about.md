@@ -4,6 +4,8 @@ label: about me
 order: 10
 layout: text
 ---
-Hi, I'm Aneesh. This is where a short, first-person introduction goes: what you do, what you care about, and what you're looking for next. Two or three sentences reads best.
+I build things that work, and work for people.
 
-A second paragraph can cover your background, studies, or the kind of problems you enjoy working on.
+I'm a fresher stepping into the industry with one simple rule: if it doesn't hold up in the real world, it isn't finished. I'm drawn to AI and machine learning because they turn ideas into tools that can genuinely change how people live and work.
+
+I learn by building. Every project is a chance to pick up something new and put it to use straight away. I believe real growth comes from caring deeply about the work, and that's the energy I bring to every team I join.
