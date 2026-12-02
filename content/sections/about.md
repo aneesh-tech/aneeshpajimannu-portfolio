@@ -4,8 +4,8 @@ label: about me
 order: 10
 layout: text
 button_label: Download résumé
-# Upload your PDF to public/ (e.g. public/resume.pdf) and set the link to /resume.pdf
-button_link: ""
+# Your résumé PDF lives in public/files/. Upload a new one in Pages CMS (Sections > About Me > Résumé file).
+button_link: "/files/Aneesh-Pajimannu-Resume.pdf"
 ---
 Hi, I'm Aneesh 👋
 

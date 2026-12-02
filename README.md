@@ -19,6 +19,7 @@ Saving commits to GitHub and the live site rebuilds within about a minute.
 | Add a project / certification / hobby | Add a `.md` file in `content/entries/` with `section: projects` (or `certifications`, `hobbies`) |
 | Add a photo | Put the image in `public/photos/`, then add an entry with `section: frames` and `image: /photos/your-file.jpg` |
 | Add a new section | Add a `.md` file in `content/sections/`. Its file name is the section id that entries point to. Pick a `layout`: `text`, `list`, `cards`, or `gallery` |
+| Update your résumé | In Pages CMS: Sections > About Me > Résumé file, upload the new PDF, Save. Or replace the file in `public/files/` and update `button_link` in `content/sections/about.md` |
 | Reorder sections | Change `order` in each section file (lower comes first) |
 | Hide something without deleting it | Set `hidden: true` |
 
