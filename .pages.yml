@@ -83,7 +83,7 @@ content:
       - { name: order, label: Order, type: number, description: "Optional. Otherwise newest year first" }
       - { name: hidden, label: Hide this entry, type: boolean }
       - { name: page, label: Has its own page (projects), type: boolean, description: "Turn on to make the project clickable with a full detail page" }
-      - { name: status, label: Status, type: string, description: "e.g. Academic project, Rebuilding on cloud, Live" }
+      - { name: status, label: Status, type: string, description: "e.g. In progress, Rebuilding on cloud, Live" }
       - { name: concepts, label: Key concepts, type: string, list: true }
       - { name: demo, label: Live demo link, type: string }
       - { name: repo, label: Source code link, type: string }
