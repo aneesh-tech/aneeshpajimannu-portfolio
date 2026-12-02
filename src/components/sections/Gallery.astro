@@ -1,0 +1,41 @@
+---
+const { section, entries } = Astro.props;
+const id = `strip-${section.id}`;
+---
+<section class="gallery" id={section.id} aria-label={section.data.title}>
+  <div class="wrap">
+    <div class="g-head">
+      <div><span class="label">{section.data.label}</span><h2 class="display">{section.data.title}</h2></div>
+      <div class="g-btns">
+        <button type="button" data-strip={id} data-dir="-1" aria-label="Previous photo">←</button>
+        <button type="button" data-strip={id} data-dir="1" aria-label="Next photo">→</button>
+      </div>
+    </div>
+    <div class="strip" id={id} tabindex="0" aria-label="Photos, use arrow keys to move">
+      {entries.map((e) => (
+        <figure class:list={['shot', { tall: e.data.tall }]}>
+          <div class:list={['ph', { grain: !e.data.image }]}>
+            {e.data.image && <img src={e.data.image} alt={e.data.title} loading="lazy" />}
+          </div>
+          <figcaption><span>{e.data.title}</span><span>{[e.data.place, e.data.year].filter(Boolean).join(', ')}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const step = (strip: HTMLElement, d: number) => {
+    const f = strip.querySelector('.shot');
+    const w = f ? f.getBoundingClientRect().width + 14 : 300;
+    strip.scrollBy({ left: d * w, behavior: 'smooth' });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-strip]').forEach((b) =>
+    b.addEventListener('click', () => step(document.getElementById(b.dataset.strip!)!, Number(b.dataset.dir))),
+  );
+  document.querySelectorAll<HTMLElement>('.strip').forEach((s) =>
+    s.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(s, 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(s, -1); }
+    }),
+  );
+</script>

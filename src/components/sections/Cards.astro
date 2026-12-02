@@ -1,0 +1,13 @@
+---
+const { entries } = Astro.props;
+---
+<div class="cards">
+  {entries.map((e) => (
+    <div class="card">
+      <span class="label">{[e.data.year, e.data.kicker].filter(Boolean).join(' · ')}</span>
+      <h3>{e.data.title}</h3>
+      {e.data.summary && <p>{e.data.summary}</p>}
+      {e.data.link && <a href={e.data.link} target="_blank" rel="noopener">{e.data.link_label ?? 'View'} ↗</a>}
+    </div>
+  ))}
+</div>

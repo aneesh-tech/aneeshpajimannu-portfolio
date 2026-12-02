@@ -1,0 +1,74 @@
+# Editor setup for Pages CMS (https://app.pagescms.org).
+# Sign in there with GitHub, pick this repo, and you get forms for everything below.
+media:
+  input: public/photos
+  output: /photos
+
+content:
+  - name: site
+    label: Site details
+    type: file
+    path: content/site.yml
+    format: yaml
+    fields:
+      - { name: first_name, label: First name, type: string }
+      - { name: last_name, label: Last name, type: string }
+      - { name: year, label: Year shown in the corner, type: number }
+      - name: facts
+        label: Facts under your name
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - { name: portrait, label: Portrait photo, type: image }
+      - { name: contact_heading, label: Contact heading, type: string }
+      - name: links
+        label: Contact links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, description: "e.g. Email, GitHub, Instagram" }
+          - { name: url, label: Link, type: string, description: "For email use mailto:you@example.com" }
+      - { name: domain, label: Site address shown in footer, type: string }
+
+  - name: sections
+    label: Sections
+    type: collection
+    path: content/sections
+    view:
+      fields: [title, layout, order]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: label, label: Small label above the title, type: string }
+      - { name: order, label: Position on the page, type: number, description: "Lower numbers come first (About is 10, Projects 20...)" }
+      - name: layout
+        label: Layout
+        type: select
+        options:
+          values: [text, list, cards, gallery]
+        description: "text = paragraphs; list = project-style rows; cards = grid of cards; gallery = photo strip"
+      - { name: show_in_menu, label: Show in top menu, type: boolean, default: true }
+      - { name: hidden, label: Hide this section, type: boolean, default: false }
+      - { name: body, label: Text (for the text layout), type: rich-text }
+
+  - name: entries
+    label: Entries
+    type: collection
+    path: content/entries
+    view:
+      fields: [title, section, year]
+    fields:
+      - { name: section, label: Section, type: string, required: true, description: "The section's file name, e.g. projects, certifications, hobbies, frames" }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: year, label: Year, type: string }
+      - { name: kicker, label: Small label, type: string }
+      - { name: summary, label: Short description, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: link, label: Link, type: string }
+      - { name: link_label, label: Link text, type: string }
+      - { name: image, label: Photo, type: image }
+      - { name: place, label: Place, type: string }
+      - { name: tall, label: Tall photo, type: boolean }
+      - { name: order, label: Order, type: number, description: "Optional. Otherwise newest year first" }
+      - { name: hidden, label: Hide this entry, type: boolean }

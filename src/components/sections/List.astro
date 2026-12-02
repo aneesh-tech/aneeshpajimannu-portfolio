@@ -1,0 +1,15 @@
+---
+const { entries } = Astro.props;
+---
+<ol class="index">
+  {entries.map((e) => (
+    <li>
+      <span class="yr">{e.data.year}</span>
+      <div>
+        <h3>{e.data.link ? <a href={e.data.link} target="_blank" rel="noopener">{e.data.title}</a> : e.data.title}</h3>
+        {e.data.summary && <p>{e.data.summary}</p>}
+      </div>
+      <div class="tags">{e.data.tags.map((t) => <span>{t}</span>)}</div>
+    </li>
+  ))}
+</ol>

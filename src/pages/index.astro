@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Text from '../components/sections/Text.astro';
+import List from '../components/sections/List.astro';
+import Cards from '../components/sections/Cards.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { getSite } from '../site';
+
+const site = getSite();
+const sections = (await getCollection('sections', (s) => !s.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+const allEntries = await getCollection('entries', (e) => !e.data.hidden);
+
+// Entries sort by `order` if set, otherwise newest year first.
+const entriesFor = (id: string) =>
+  allEntries
+    .filter((e) => e.data.section === id)
+    .sort((a, b) =>
+      (a.data.order ?? 999) - (b.data.order ?? 999) || Number(b.data.year ?? 0) - Number(a.data.year ?? 0),
+    );
+
+// Gallery sections sit on their own dark band, so split the page into runs.
+const rendered = await Promise.all(sections.map(async (s) => ({ s, body: (await render(s)).Content, entries: entriesFor(s.id) })));
+const runs: { dark: boolean; items: typeof rendered }[] = [];
+for (const r of rendered) {
+  const dark = r.s.data.layout === 'gallery';
+  const last = runs.at(-1);
+  if (last && !dark && !last.dark) last.items.push(r);
+  else runs.push({ dark, items: [r] });
+}
+const fullName = `${site.first_name} ${site.last_name}`;
+---
+<Base title={`${fullName} · Portfolio`} description={`Portfolio of ${fullName}: projects, certifications, photography and more.`}>
+  <header class="rail"><div class="wrap label">
+    <span>{site.year}</span>
+    <span>{fullName.toLowerCase()}</span>
+    <nav aria-label="Sections">
+      {sections.filter((s) => s.data.show_in_menu).map((s) => <a href={`#${s.id}`}>{s.data.title.toLowerCase()}</a>)}
+      <a href="#contact">contact</a>
+    </nav>
+  </div></header>
+
+  <section class="hero" aria-label="Introduction"><div class="wrap">
+    <div class="hero-left">
+      <div class="kicker">{site.first_name}</div>
+      <h1 class="big"><span>{site.last_name}</span><span>Portfolio</span></h1>
+      <div class="hero-meta">
+        {site.facts?.map((f) => <div><span class="label">{f.label}</span><b>{f.value}</b></div>)}
+      </div>
+    </div>
+    <div class:list={['photo', { grain: !site.portrait }]}>
+      {site.portrait && <img src={site.portrait} alt={`Portrait of ${fullName}`} />}
+      <span class="label corner">photography</span>
+    </div>
+  </div></section>
+
+  {runs.map((run) =>
+    run.dark ? (
+      run.items.map(({ s, entries }) => <Gallery section={s} entries={entries} />)
+    ) : (
+      <main class="paper">
+        {run.items.map(({ s, body: Body, entries }) => (
+          <section class="sec" id={s.id}><div class="wrap">
+            <div><span class="label">{s.data.label}</span><h2 class="display">{s.data.title}</h2></div>
+            <div class="body">
+              {s.data.layout === 'text' && <Text section={s}><Body /></Text>}
+              {s.data.layout === 'list' && <List entries={entries} />}
+              {s.data.layout === 'cards' && <Cards entries={entries} />}
+            </div>
+          </div></section>
+        ))}
+      </main>
+    ),
+  )}
+
+  <footer class="contact" id="contact"><div class="wrap">
+    <span class="label">get in touch</span>
+    <h2 class="display">{site.contact_heading ?? "Let's Talk"}</h2>
+    <div class="links">
+      {site.links?.map((l) => (
+        <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label} <span class="arrow">↗</span></a>
+      ))}
+    </div>
+    <div class="foot label"><span>© {site.year} {fullName.toLowerCase()}</span><span>{site.domain}</span></div>
+  </div></footer>
+</Base>

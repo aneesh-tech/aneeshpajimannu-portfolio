@@ -1,0 +1,24 @@
+# Your details shown at the top and bottom of the site.
+first_name: Aneesh
+last_name: Pajimannu
+year: 2026
+facts:
+  - label: role
+    value: Your title here
+  - label: based in
+    value: Your city
+  - label: currently
+    value: Open to work
+# Path to your portrait inside public/, e.g. /photos/portrait.jpg (leave empty for the placeholder)
+portrait: ""
+contact_heading: "Let's Talk"
+links:
+  - label: Email
+    url: "mailto:you@example.com"
+  - label: GitHub
+    url: "https://github.com/aneesh-tech"
+  - label: Instagram
+    url: "https://instagram.com/"
+  - label: LinkedIn
+    url: "https://linkedin.com/"
+domain: aneeshpajimannu-portfolio.vercel.app
