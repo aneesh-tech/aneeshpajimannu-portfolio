@@ -8,6 +8,7 @@ export type Site = {
   year?: string | number;
   facts?: { label: string; value: string }[];
   portrait?: string;
+  hero_cutout?: string;
   about_short?: string;
   contact_heading?: string;
   links?: { label: string; url: string }[];

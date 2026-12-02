@@ -9,8 +9,8 @@ facts:
     value: Bengaluru
   - label: currently
     value: Open to work
-# Path to your portrait inside public/, e.g. /photos/portrait.jpg (leave empty for the placeholder)
-portrait: /photos/portrait.jpg
+# Cut-out photo of you (transparent background) that stands in front of your name
+hero_cutout: /photos/hero-cutout.webp
 contact_heading: "Let's Talk"
 links:
   - label: Email
