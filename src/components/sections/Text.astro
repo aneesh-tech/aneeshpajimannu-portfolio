@@ -1,4 +1,8 @@
 ---
 const { section } = Astro.props;
+const { button_label, button_link } = section.data;
 ---
 <div class="text"><slot /></div>
+{button_link && (
+  <a class="btn" href={button_link} target="_blank" rel="noopener">{button_label ?? 'Open'} <span aria-hidden="true">↓</span></a>
+)}

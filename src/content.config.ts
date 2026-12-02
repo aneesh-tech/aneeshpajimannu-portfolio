@@ -11,6 +11,8 @@ const sections = defineCollection({
     layout: z.enum(['text', 'list', 'cards', 'gallery']).default('text'),
     show_in_menu: z.boolean().default(true),
     hidden: z.boolean().default(false),
+    button_label: z.string().optional(),
+    button_link: z.string().optional(),
   }),
 });
 
