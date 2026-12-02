@@ -9,8 +9,9 @@ facts:
     value: Bengaluru
   - label: currently
     value: Open to work
-# Cut-out photo of you (transparent background) that stands in front of your name
-hero_cutout: /photos/hero-cutout.webp
+# Cut-out photo of you (transparent background) that stands in front of your name.
+# Leave empty for no photo, or set e.g. /photos/hero-cutout.webp
+hero_cutout: ""
 contact_heading: "Let's Talk"
 links:
   - label: Email
