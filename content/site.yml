@@ -4,13 +4,13 @@ last_name: Pajimannu
 year: 2026
 facts:
   - label: role
-    value: Your title here
+    value: Fresher
   - label: based in
-    value: Your city
+    value: Bengaluru
   - label: currently
     value: Open to work
 # Path to your portrait inside public/, e.g. /photos/portrait.jpg (leave empty for the placeholder)
-portrait: ""
+portrait: /photos/portrait.jpg
 contact_heading: "Let's Talk"
 links:
   - label: Email

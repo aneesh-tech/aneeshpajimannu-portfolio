@@ -42,8 +42,7 @@ const fullName = `${site.first_name} ${site.last_name}`;
 
   <section class="hero" aria-label="Introduction"><div class="wrap">
     <div class="hero-left">
-      <div class="kicker">{site.first_name}</div>
-      <h1 class="big"><span>{site.last_name}</span><span>Portfolio</span></h1>
+      <h1 class="big"><span>{site.first_name}</span><span>{site.last_name}</span></h1>
       <div class="hero-meta">
         {site.facts?.map((f) => <div><span class="label">{f.label}</span><b>{f.value}</b></div>)}
       </div>
