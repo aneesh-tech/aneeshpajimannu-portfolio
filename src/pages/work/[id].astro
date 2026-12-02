@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getSite } from '../../site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('entries', (e) => e.data.page && !e.data.hidden);
+  return entries.map((e) => ({ params: { id: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const site = getSite();
+const d = entry.data;
+const fullName = `${site.first_name} ${site.last_name}`;
+const links = [
+  d.demo && { label: 'Live demo', url: d.demo },
+  d.repo && { label: 'Source code', url: d.repo },
+  d.cloud && { label: 'Cloud version', url: d.cloud },
+  d.link && { label: d.link_label ?? 'More', url: d.link },
+].filter(Boolean);
+---
+<Base title={`${d.title} · ${fullName}`} description={d.summary ?? d.title}>
+  <header class="rail"><div class="wrap label">
+    <a href="/#projects" class="back">← all projects</a>
+    <span>{fullName.toLowerCase()}</span>
+  </div></header>
+
+  <section class="p-hero"><div class="wrap">
+    <div class="p-meta label">
+      {d.year && <span>{d.year}</span>}
+      {d.status && <span class="pill">{d.status}</span>}
+    </div>
+    <h1 class="p-title">{d.title}</h1>
+    {d.summary && <p class="p-lede">{d.summary}</p>}
+    {d.tags.length > 0 && <div class="p-tags">{d.tags.map((t) => <span>{t}</span>)}</div>}
+  </div></section>
+
+  <main class="paper">
+    <div class="wrap p-body">
+      <aside class="p-side">
+        {d.concepts.length > 0 && (
+          <div>
+            <span class="label">key concepts</span>
+            <ul class="concepts">{d.concepts.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        )}
+        {links.length > 0 && (
+          <div>
+            <span class="label">links</span>
+            <ul class="p-links">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+      <article class="prose">
+        {d.cover && <img class="cover" src={d.cover} alt={`${d.title} screenshot`} />}
+        <Content />
+      </article>
+    </div>
+  </main>
+
+  <footer class="contact p-foot"><div class="wrap">
+    <a href="/#projects" class="label back">← back to all projects</a>
+  </div></footer>
+
+  <script>
+    // Render ```mermaid blocks as diagrams.
+    const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre.language-mermaid, pre > code.language-mermaid');
+    if (blocks.length) {
+      import('mermaid').then(({ default: mermaid }) => {
+        blocks.forEach((b) => {
+          const pre = b.tagName === 'PRE' ? b : b.parentElement!;
+          const div = document.createElement('div');
+          div.className = 'mermaid';
+          div.textContent = pre.textContent;
+          pre.replaceWith(div);
+        });
+        mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: {
+          primaryColor: '#F2E8D5', primaryBorderColor: '#9E1B12', primaryTextColor: '#1B1210',
+          lineColor: '#9E1B12', fontFamily: 'Archivo, sans-serif', fontSize: '15px' } });
+        mermaid.run({ querySelector: '.mermaid' });
+      });
+    }
+  </script>
+</Base>

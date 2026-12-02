@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "astro": "5.18.2",
+    "mermaid": "^11.4.1",
     "yaml": "^2.8.1"
   }
 }

@@ -23,6 +23,22 @@ Saving commits to GitHub and the live site rebuilds within about a minute.
 | Reorder sections | Change `order` in each section file (lower comes first) |
 | Hide something without deleting it | Set `hidden: true` |
 
+## Project pages
+
+Any entry with `page: true` gets its own page at `/work/<file-name>/`, and its row in Projects becomes clickable. On that page:
+
+- `status`, `concepts`, `demo`, `repo`, `cloud`, and `cover` fill the header and the sidebar.
+- The text below the `---` is the write-up. Use `## Headings`, images (`![caption](/photos/x.png)`), and diagrams written as text:
+
+  ````md
+  ```mermaid
+  flowchart LR
+    User --> API --> Model --> Dashboard
+  ```
+  ````
+
+When a project is rebuilt on the cloud, change `status` (e.g. "Live on AWS") and add the `cloud` link.
+
 ## Run locally
 
 ```sh

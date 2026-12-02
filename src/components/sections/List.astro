@@ -1,13 +1,19 @@
 ---
 const { entries } = Astro.props;
+const href = (e) => (e.data.page ? `/work/${e.id}/` : e.data.link);
 ---
 <ol class="index">
   {entries.map((e) => (
-    <li>
+    <li class:list={{ linked: href(e) }}>
       <span class="yr">{e.data.year}</span>
       <div>
-        <h3>{e.data.link ? <a href={e.data.link} target="_blank" rel="noopener">{e.data.title}</a> : e.data.title}</h3>
+        <h3>
+          {href(e)
+            ? <a href={href(e)} target={e.data.page ? undefined : '_blank'} rel="noopener">{e.data.title}{e.data.page && <span class="go" aria-hidden="true"> →</span>}</a>
+            : e.data.title}
+        </h3>
         {e.data.summary && <p>{e.data.summary}</p>}
+        {e.data.status && <span class="status">{e.data.status}</span>}
       </div>
       <div class="tags">{e.data.tags.map((t) => <span>{t}</span>)}</div>
     </li>

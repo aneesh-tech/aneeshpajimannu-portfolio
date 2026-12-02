@@ -34,6 +34,14 @@ const entries = defineCollection({
     tall: z.boolean().default(false),
     order: z.number().optional(),
     hidden: z.boolean().default(false),
+    // Project pages
+    page: z.boolean().default(false),
+    status: z.string().optional(),
+    concepts: z.array(z.string()).default([]),
+    demo: z.string().optional(),
+    repo: z.string().optional(),
+    cloud: z.string().optional(),
+    cover: z.string().optional(),
   }),
 });
 
