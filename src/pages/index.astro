@@ -6,6 +6,7 @@ import List from '../components/sections/List.astro';
 import Cards from '../components/sections/Cards.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import { getSite } from '../site';
+import HeroDoodles from '../components/HeroDoodles.astro';
 
 const site = getSite();
 const sections = (await getCollection('sections', (s) => !s.data.hidden)).sort((a, b) => a.data.order - b.data.order);
@@ -45,6 +46,7 @@ const fullName = `${site.first_name} ${site.last_name}`;
       <span>{site.facts?.find((f) => f.label === 'currently')?.value?.toLowerCase()}</span>
       <span>{[site.facts?.find((f) => f.label === 'based in')?.value, site.year].filter(Boolean).join(' / ').toLowerCase()}</span>
     </div>
+    <HeroDoodles />
     <h1 class="giant"><span>{site.first_name}</span><span>{site.last_name}</span></h1>
     {site.hero_cutout && <img class="cut" src={site.hero_cutout} alt={`Photo of ${fullName}`} fetchpriority="high" />}
     <div class="hero-meta">
