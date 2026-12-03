@@ -6,7 +6,6 @@ import List from '../components/sections/List.astro';
 import Cards from '../components/sections/Cards.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import { getSite } from '../site';
-import AboutArt from '../components/AboutArt.astro';
 import HeroDoodles from '../components/HeroDoodles.astro';
 
 const site = getSite();
@@ -62,10 +61,9 @@ const fullName = `${site.first_name} ${site.last_name}`;
       <main class="paper">
         {run.items.map(({ s, body: Body, entries }) => (
           <section class="sec" id={s.id}><div class="wrap">
-            <div>{s.data.label && s.data.label.trim().toLowerCase() !== s.data.title.trim().toLowerCase() && <span class="label">{s.data.label}</span>}<h2 class="display">{s.data.title}</h2>{s.id === 'about' && <AboutArt class="art-side" />}</div>
+            <div>{s.data.label && s.data.label.trim().toLowerCase() !== s.data.title.trim().toLowerCase() && <span class="label">{s.data.label}</span>}<h2 class="display">{s.data.title}</h2></div>
             <div class="body">
               {s.data.layout === 'text' && <Text section={s}><Body /></Text>}
-              {s.id === 'about' && <AboutArt class="art-end" />}
               {s.data.layout === 'list' && <List entries={entries} />}
               {s.data.layout === 'cards' && <Cards entries={entries} />}
             </div>
