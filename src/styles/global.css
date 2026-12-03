@@ -105,7 +105,7 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
   .hero-meta{flex-direction:column;gap:12px}
   .sec .wrap{grid-template-columns:1fr;gap:20px;padding-block:52px}
   .cards,.cards.two{grid-template-columns:1fr}
-  .cards .card:not(:nth-child(3n+1)),.cards.two .card:nth-child(2n){padding-left:0;border-left:0}
+  .cards:not(.two) .card:not(:nth-child(3n+1)),.cards.two .card:nth-child(2n){padding-left:0;border-left:0}
   .links{grid-template-columns:1fr 1fr}
   .rail nav{display:none}
 }
