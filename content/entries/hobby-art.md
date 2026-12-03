@@ -2,6 +2,6 @@
 section: hobbies
 title: Art
 kicker: by hand
-summary: The mediums you work in and the kind of pieces you make.
+summary: "Sketching, painting and making things with colour."
 order: 3
 ---

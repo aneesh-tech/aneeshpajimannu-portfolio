@@ -2,6 +2,6 @@
 section: hobbies
 title: Travel
 kicker: on the road
-summary: Places you've been, places on the list, and what you bring back.
+summary: "Long drives on beautiful roads with good company, finding unseen places and lots of green."
 order: 2
 ---
