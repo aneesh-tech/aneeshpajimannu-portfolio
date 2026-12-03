@@ -44,7 +44,7 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
 .paper .label{color:var(--red)}
 .sec{border-bottom:1px solid var(--line-ink)}
 .sec .wrap{display:grid;grid-template-columns:300px 1fr;gap:32px;padding-block:72px}
-.sec h2{font-size:clamp(2.4rem,3.8vw,3.4rem);color:var(--red);hyphens:auto;overflow-wrap:break-word}
+.sec h2{font-size:clamp(2.2rem,3.6vw,3.2rem);color:var(--red);white-space:nowrap;hyphens:none;overflow-wrap:normal}
 .sec .body{min-width:0}
 .text p{font-size:1.2rem;max-width:60ch;margin:0 0 1em;text-wrap:pretty}
 .text p:last-child:not(:nth-child(2)){font-family:var(--mono);font-size:.9rem;color:rgba(27,18,16,.7);border-top:1px solid var(--line-ink);padding-top:1em;margin-top:1.4em}
