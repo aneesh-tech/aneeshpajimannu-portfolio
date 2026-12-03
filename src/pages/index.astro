@@ -61,7 +61,7 @@ const fullName = `${site.first_name} ${site.last_name}`;
       <main class="paper">
         {run.items.map(({ s, body: Body, entries }) => (
           <section class="sec" id={s.id}><div class="wrap">
-            <div><span class="label">{s.data.label}</span><h2 class="display">{s.data.title}</h2></div>
+            <div>{s.data.label && s.data.label.trim().toLowerCase() !== s.data.title.trim().toLowerCase() && <span class="label">{s.data.label}</span>}<h2 class="display">{s.data.title}</h2></div>
             <div class="body">
               {s.data.layout === 'text' && <Text section={s}><Body /></Text>}
               {s.data.layout === 'list' && <List entries={entries} />}
