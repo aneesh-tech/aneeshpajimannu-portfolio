@@ -12,10 +12,12 @@ facts:
 # Cut-out photo of you (transparent background) that stands in front of your name.
 # Leave empty for no photo, or set e.g. /photos/hero-cutout.webp
 hero_cutout: ""
+# Shown under the contact heading, with a mail-app link
+email: aneeshkpajimannu@gmail.com
 contact_heading: "Let's Talk"
 links:
   - label: Email
-    url: "mailto:aneeshkpajimannu@gmail.com"
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=aneeshkpajimannu@gmail.com"
   - label: LinkedIn
     url: "https://www.linkedin.com/in/aneesh-pajimannu-010794316/"
   - label: GitHub

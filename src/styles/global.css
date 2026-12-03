@@ -88,8 +88,10 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
 
 .contact .wrap{padding-block:72px 40px}
 .contact h2{font-size:clamp(3.4rem,11vw,9rem);margin:10px 0 18px;line-height:.88}
-.mail{display:inline-block;font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.25rem);margin-bottom:36px;text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.mail:hover{border-color:var(--cream)}
+.mail-row{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:36px}
+.mail{font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.25rem);overflow-wrap:anywhere;user-select:all}
+.mail-app{opacity:.8}
+.mail-app:hover{opacity:1}
 .links{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .links a{display:flex;justify-content:space-between;align-items:center;padding:20px 16px;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.1rem;font-weight:500;min-width:0}
 .links a:hover{background:var(--red-deep)}

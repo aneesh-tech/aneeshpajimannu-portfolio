@@ -30,6 +30,7 @@ content:
           - { name: label, label: Label, type: string }
           - { name: value, label: Value, type: string }
       - { name: portrait, label: Portrait photo, type: image, options: { media: images } }
+      - { name: email, label: Email address (shown under the heading), type: string }
       - { name: contact_heading, label: Contact heading, type: string }
       - name: links
         label: Contact links

@@ -11,6 +11,7 @@ export type Site = {
   hero_cutout?: string;
   about_short?: string;
   contact_heading?: string;
+  email?: string;
   links?: { label: string; url: string }[];
   domain?: string;
 };
