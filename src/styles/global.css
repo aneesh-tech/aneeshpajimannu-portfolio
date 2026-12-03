@@ -171,3 +171,9 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
   .d5{right:16%;top:11%;width:20px}
 }
 @media (prefers-reduced-motion:reduce){.dd{animation:none;transform:rotate(var(--r,0deg))}}
+/* About line art */
+.about-art{display:block;color:var(--red);width:100%;max-width:240px;height:auto;margin-top:48px}
+.about-art .net{animation:bob 6s ease-in-out infinite}
+.about-art.art-end{display:none}
+@media (max-width:860px){.about-art.art-side{display:none}.about-art.art-end{display:block;max-width:220px;margin:40px auto 0}}
+@media (prefers-reduced-motion:reduce){.about-art .net{animation:none}}

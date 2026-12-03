@@ -1,0 +1,38 @@
+---
+// Simple line-art desk scene for the About section: a laptop with code,
+// a small neural-net "idea" above it, a camera and a sketchbook with pencil.
+const { class: cls = '' } = Astro.props;
+---
+<svg class:list={['about-art', cls]} viewBox="0 0 260 210" fill="none" stroke="currentColor"
+  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- idea: tiny neural net with a spark -->
+  <g class="net">
+    <circle cx="96" cy="28" r="4"/><circle cx="96" cy="52" r="4"/>
+    <circle cx="124" cy="18" r="4"/><circle cx="124" cy="40" r="4"/><circle cx="124" cy="62" r="4"/>
+    <circle cx="152" cy="40" r="4.5"/>
+    <path d="M100 28 120 18M100 28 120 40M100 28 120 62M100 52 120 18M100 52 120 40M100 52 120 62M128 18 148 38M128 40 147.5 40M128 62 148 42" opacity=".55"/>
+    <path d="M168 26v-6M168 34v6M162 30h-6M174 30h6" />
+  </g>
+  <!-- laptop -->
+  <rect x="78" y="88" width="96" height="62" rx="4"/>
+  <path d="M64 162h124l-8-12H72z"/>
+  <path d="M116 155h20"/>
+  <path d="M110 110l-9 9 9 9M142 110l9 9-9 9M131 106l-10 26"/>
+  <!-- camera -->
+  <g transform="translate(196 128) rotate(6)">
+    <rect x="0" y="6" width="44" height="30" rx="4"/>
+    <path d="M12 6l4-6h12l4 6"/>
+    <circle cx="22" cy="21" r="8.5"/><circle cx="22" cy="21" r="3.5"/>
+    <path d="M36 12h3"/>
+  </g>
+  <!-- sketchbook + pencil -->
+  <g transform="translate(8 128) rotate(-7)">
+    <rect x="0" y="0" width="46" height="34" rx="2"/>
+    <path d="M6 0v34" />
+    <path d="M14 22c5-9 9-9 12-3s7 4 12-6" />
+    <path d="M30 40l22-22 5 5-22 22-7 2z"/>
+  </g>
+  <!-- desk line -->
+  <path d="M4 176h252" opacity=".5"/>
+  <path d="M24 186h60M176 186h50" opacity=".3"/>
+</svg>
