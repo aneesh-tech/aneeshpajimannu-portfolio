@@ -171,3 +171,7 @@ h2.display{font-family:var(--display);font-weight:400;text-transform:uppercase;l
   .d5{right:16%;top:11%;width:20px}
 }
 @media (prefers-reduced-motion:reduce){.dd{animation:none;transform:rotate(var(--r,0deg))}}
+/* Hero name: gentle pop on hover (only the name; uses scale/translate so it doesn't fight the intro animation) */
+.giant span{width:fit-content;transform-origin:left center;transition:scale .35s cubic-bezier(.2,.7,.1,1),translate .35s cubic-bezier(.2,.7,.1,1),text-shadow .35s ease}
+@media (hover:hover){.giant span:hover{scale:1.04;translate:0 -4px;text-shadow:0 10px 24px rgba(27,18,16,.35)}}
+@media (prefers-reduced-motion:reduce){.giant span{transition:text-shadow .2s ease}.giant span:hover{scale:none;translate:none}}
